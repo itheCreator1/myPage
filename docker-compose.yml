@@ -1,0 +1,13 @@
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    # No published port: the shared Caddy (../caddy) forwards MYPAGE_DOMAIN
+    # here over the "proxy" network, using the name below.
+    networks:
+      proxy:
+        aliases: [mypage]
+
+networks:
+  proxy:
+    external: true

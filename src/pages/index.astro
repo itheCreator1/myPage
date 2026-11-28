@@ -1,0 +1,31 @@
+---
+import Header from '../components/Header.astro';
+import Content from '../components/Content.astro';
+import Footer from '../components/Footer.astro';
+
+const title = 'My Page';
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <Header title={title} />
+    <Content />
+    <Footer />
+  </body>
+</html>
+
+<style is:global>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: system-ui, sans-serif;
+    line-height: 1.6;
+  }
+</style>
