@@ -1,6 +1,5 @@
 ---
 import Header from '../components/Header.astro';
-import Content from '../components/Content.astro';
 import Footer from '../components/Footer.astro';
 
 const title = 'My Page';
@@ -14,10 +13,32 @@ const title = 'My Page';
   </head>
   <body>
     <Header title={title} />
-    <Content />
+    <main>
+      <section id="about">
+        <h2>About me</h2>
+        <p>Hi! Welcome to my personal website. Write something about yourself here.</p>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <p>Add your contact links here.</p>
+      </section>
+    </main>
     <Footer />
   </body>
 </html>
+
+<style>
+  main {
+    flex: 1;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+  section {
+    margin-bottom: 2rem;
+  }
+</style>
 
 <style is:global>
   body {
