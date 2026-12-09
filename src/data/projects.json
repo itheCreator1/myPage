@@ -1,0 +1,21 @@
+[
+  {
+    "title": "Task CLI",
+    "description": "A small command-line to-do manager that keeps tasks in a plain text file, with due dates and tags.",
+    "tags": ["Node.js", "CLI"],
+    "repo": "https://github.com/example/task-cli"
+  },
+  {
+    "title": "Weather Dashboard",
+    "description": "A one-page dashboard showing the forecast for a few saved cities, built on a free weather API.",
+    "tags": ["JavaScript", "API", "Charts"],
+    "repo": "https://github.com/example/weather-dashboard",
+    "demo": "https://example.com/weather"
+  },
+  {
+    "title": "Home Server",
+    "description": "Docker Compose setup for self-hosted services behind a shared reverse proxy with automatic HTTPS.",
+    "tags": ["Docker", "Caddy", "Linux"],
+    "repo": "https://github.com/example/home-server"
+  }
+]

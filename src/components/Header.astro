@@ -5,9 +5,10 @@ const { title } = Astro.props;
 <header>
   <h1><a href="/">{title}</a></h1>
   <nav>
-    <a href="/#about">About</a>
+    <a href="/about/">About</a>
+    <a href="/projects/">Projects</a>
     <a href="/quotes/">Quotes</a>
-    <a href="/#contact">Contact</a>
+    <a href="#contact">Contact</a>
   </nav>
 </header>
 
@@ -17,7 +18,7 @@ const { title } = Astro.props;
     justify-content: space-between;
     align-items: center;
     padding: 1rem 2rem;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid var(--border);
   }
   h1 a {
     color: inherit;

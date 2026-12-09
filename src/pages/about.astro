@@ -1,0 +1,48 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="About">
+  <section>
+    <h2>About me</h2>
+    <p>
+      I mostly work on the web: static sites, small tools and the servers they run on.
+      I like simple setups that are easy to understand, cheap to host and quick to load.
+    </p>
+    <p>
+      When I'm not coding I'm usually tinkering with my home server, reading about new
+      tools, or trying out an idea that's been on my list for too long.
+    </p>
+  </section>
+
+  <section>
+    <h2>What I work with</h2>
+    <ul class="tags">
+      <li class="tag">JavaScript</li>
+      <li class="tag">Astro</li>
+      <li class="tag">Node.js</li>
+      <li class="tag">Docker</li>
+      <li class="tag">Caddy</li>
+      <li class="tag">Linux</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>This site</h2>
+    <p>
+      Built with Astro and served from a Docker container behind Caddy. The source is on
+      <a href="https://github.com/itheCreator1/myPage">GitHub</a>.
+    </p>
+  </section>
+</Layout>
+
+<style>
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>

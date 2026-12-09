@@ -67,9 +67,9 @@ const initial = quotes[Math.floor(Math.random() * quotes.length)];
   .card {
     margin: 0;
     padding: 1.5rem;
-    border: 1px solid #ddd;
+    border: 1px solid var(--border);
     border-radius: 8px;
-    background: #fafafa;
+    background: var(--card);
   }
   blockquote {
     margin: 0;
@@ -82,7 +82,7 @@ const initial = quotes[Math.floor(Math.random() * quotes.length)];
   .author {
     display: block;
     text-align: right;
-    color: #666;
+    color: var(--muted);
     font-style: normal;
   }
   .actions {
@@ -93,12 +93,13 @@ const initial = quotes[Math.floor(Math.random() * quotes.length)];
   button {
     font: inherit;
     padding: 0.4rem 0.9rem;
-    border: 1px solid #ddd;
+    border: 1px solid var(--border);
     border-radius: 6px;
-    background: #fff;
+    background: var(--bg);
+    color: inherit;
     cursor: pointer;
   }
   button:hover {
-    background: #f0f0f0;
+    background: var(--hover);
   }
 </style>

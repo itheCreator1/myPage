@@ -1,16 +1,51 @@
 ---
+const { name } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
-<footer>
-  <p>&copy; {year} My Page</p>
+<footer id="contact">
+  <div class="inner">
+    <div class="contact">
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+        <li><a href="https://github.com/itheCreator1">github.com/itheCreator1</a></li>
+      </ul>
+    </div>
+    <p class="copy">&copy; {year} {name}</p>
+  </div>
 </footer>
 
 <style>
   footer {
-    text-align: center;
-    padding: 1rem;
-    border-top: 1px solid #ddd;
-    color: #666;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 1.5rem 2rem;
+  }
+  h2 {
+    margin: 0 0 0.25rem;
+    font-size: 1rem;
+    color: var(--fg);
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .copy {
+    margin: 0;
   }
 </style>

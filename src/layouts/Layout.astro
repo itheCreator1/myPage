@@ -1,0 +1,114 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+}
+
+const siteName = 'itheCreator1';
+const { title } = Astro.props;
+const pageTitle = title ? `${title} · ${siteName}` : siteName;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <Header title={siteName} />
+    <main>
+      <slot />
+    </main>
+    <Footer name={siteName} />
+  </body>
+</html>
+
+<style>
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: 800px;
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+</style>
+
+<style is:global>
+  :root {
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --muted: #666666;
+    --border: #dddddd;
+    --card: #fafafa;
+    --hover: #f0f0f0;
+    --accent: #2f6fdb;
+    --accent-fg: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121417;
+      --fg: #e6e6e6;
+      --muted: #9aa0a6;
+      --border: #2e3238;
+      --card: #1b1e23;
+      --hover: #24282e;
+      --accent: #7aa7ff;
+      --accent-fg: #0d1117;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: system-ui, sans-serif;
+    line-height: 1.6;
+    background: var(--bg);
+    color: var(--fg);
+  }
+  a {
+    color: var(--accent);
+  }
+  h2 {
+    margin: 0 0 0.75rem;
+  }
+  section {
+    margin-bottom: 2.5rem;
+  }
+
+  /* Link styled as a button, matching the quote generator's buttons. */
+  .button {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--fg);
+    text-decoration: none;
+  }
+  .button:hover {
+    background: var(--hover);
+  }
+  .button.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-fg);
+  }
+  .button.primary:hover {
+    filter: brightness(1.1);
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+  }
+</style>
