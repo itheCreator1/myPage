@@ -1,5 +1,15 @@
 [
   {
+    "title": "Clock",
+    "description": "An analog and digital clock, a world clock for any city, a stopwatch with laps, and a timer that chimes even in a background tab.",
+    "tags": [
+      "TypeScript",
+      "SVG",
+      "Web Audio"
+    ],
+    "page": "/clock/"
+  },
+  {
     "title": "Metronome",
     "description": "A steady click for practice: 20–300 BPM, accents, subdivisions and tap tempo, timed on the Web Audio clock so it never drifts.",
     "tags": [

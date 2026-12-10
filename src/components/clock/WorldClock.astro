@@ -1,0 +1,133 @@
+---
+// World clock: city search and one card per place. Behaviour: src/scripts/clock/world.ts
+---
+
+<section role="tabpanel" id="clock-panel-world" aria-labelledby="clock-tab-world" data-clock-panel="world" hidden>
+  <div class="combo">
+    <label for="clock-world-query" class="visually-hidden">Add a city</label>
+    <input
+      id="clock-world-query"
+      type="search"
+      placeholder="Add a city… (e.g. Tokyo, New York)"
+      autocomplete="off"
+      data-clock="world-query"
+    />
+    <ul class="results" data-clock="world-results" hidden></ul>
+  </div>
+  <ul class="cards" data-clock="world-cards"></ul>
+</section>
+
+<style>
+  .combo {
+    position: relative;
+    margin-bottom: 1rem;
+  }
+  input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg);
+    color: inherit;
+    font: inherit;
+  }
+  input:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: -1px;
+  }
+  .results {
+    position: absolute;
+    z-index: 10;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: 0.25rem 0;
+    list-style: none;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg);
+    box-shadow: 0 6px 20px rgb(0 0 0 / 0.15);
+  }
+  .results :global(button) {
+    display: block;
+    width: 100%;
+    padding: 0.45rem 0.9rem;
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .results :global(button:hover),
+  .results :global(button:focus) {
+    background: var(--hover);
+    outline: none;
+  }
+  .results :global(.detail),
+  .cards :global(.detail) {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cards :global(li) {
+    position: relative;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card);
+  }
+  .cards :global(li[data-local]) {
+    border-color: var(--accent);
+  }
+  .cards :global(.city) {
+    margin: 0;
+    padding-right: 1.5rem;
+    font-weight: 600;
+  }
+  .cards :global(.time) {
+    margin: 0.25rem 0 0;
+    font-size: 2rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .cards :global(.diff) {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .cards :global(.remove) {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: none;
+    border-radius: 50%;
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    cursor: pointer;
+  }
+  .cards :global(.remove:hover) {
+    background: var(--hover);
+    color: var(--fg);
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>

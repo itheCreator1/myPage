@@ -1,0 +1,95 @@
+---
+// Stopwatch display, controls and lap table. Behaviour: src/scripts/clock/stopwatch.ts
+---
+
+<section role="tabpanel" id="clock-panel-stopwatch" aria-labelledby="clock-tab-stopwatch" data-clock-panel="stopwatch" hidden>
+  <p class="display" data-clock="sw-display">00:00.00</p>
+  <div class="controls">
+    <button type="button" class="primary" data-clock="sw-toggle">Start</button>
+    <button type="button" data-clock="sw-lap" disabled>Lap</button>
+    <button type="button" data-clock="sw-reset" disabled>Reset</button>
+  </div>
+  <table data-clock="sw-laps-table" hidden>
+    <thead>
+      <tr><th scope="col">Lap</th><th scope="col">Lap time</th><th scope="col">Total</th></tr>
+    </thead>
+    <tbody data-clock="sw-laps"></tbody>
+  </table>
+</section>
+
+<style>
+  section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .display {
+    margin: 1rem 0 1.5rem;
+    font-size: clamp(3rem, 12vw, 5rem);
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .controls {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  button {
+    min-width: 6.5rem;
+    padding: 0.6rem 1.2rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  button:hover:not(:disabled) {
+    background: var(--hover);
+  }
+  button:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .primary {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--accent-fg);
+    font-weight: 600;
+  }
+  .primary:hover:not(:disabled) {
+    background: var(--accent);
+    filter: brightness(1.1);
+  }
+  table {
+    width: min(100%, 460px);
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  th {
+    color: var(--muted);
+    font-weight: normal;
+    font-size: 0.85rem;
+  }
+  th,
+  tbody :global(td) {
+    padding: 0.4rem 0.5rem;
+    border-bottom: 1px solid var(--border);
+    text-align: right;
+  }
+  th:first-child,
+  tbody :global(td:first-child) {
+    text-align: left;
+  }
+  tbody :global(tr[data-fastest] td) {
+    color: var(--accent);
+  }
+  tbody :global(tr[data-slowest] td) {
+    color: #d14343;
+  }
+  tbody :global(.badge) {
+    margin-left: 0.4rem;
+    font-size: 0.75rem;
+  }
+</style>

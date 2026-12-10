@@ -1,0 +1,206 @@
+---
+// Countdown timer: progress ring, duration inputs, presets and controls.
+// Behaviour: src/scripts/clock/timer.ts
+const presets = [1, 3, 5, 10, 15, 25];
+const RADIUS = 90;
+const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
+---
+
+<section role="tabpanel" id="clock-panel-timer" aria-labelledby="clock-tab-timer" data-clock-panel="timer" hidden>
+  <div class="ring" data-clock="timer-ring">
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <circle class="track" cx="100" cy="100" r={RADIUS}></circle>
+      <circle
+        class="progress"
+        cx="100"
+        cy="100"
+        r={RADIUS}
+        stroke-dasharray={CIRCUMFERENCE.toFixed(2)}
+        stroke-dashoffset="0"
+        transform="rotate(-90 100 100)"
+        data-clock="timer-progress"
+      ></circle>
+    </svg>
+    <div class="center">
+      <p class="countdown" data-clock="timer-display" role="timer">05:00</p>
+      <p class="done" data-clock="timer-done" hidden>Time's up!</p>
+    </div>
+  </div>
+
+  <fieldset class="setup" data-clock="timer-setup">
+    <legend class="visually-hidden">Timer length</legend>
+    <div class="inputs">
+      <label><input type="number" min="0" max="23" value="0" data-clock="timer-h" /><span>h</span></label>
+      <label><input type="number" min="0" max="59" value="5" data-clock="timer-m" /><span>min</span></label>
+      <label><input type="number" min="0" max="59" value="0" data-clock="timer-s" /><span>s</span></label>
+    </div>
+    <div class="presets">
+      {presets.map((min) => <button type="button" data-clock-preset={min}>{min} min</button>)}
+    </div>
+  </fieldset>
+
+  <div class="controls">
+    <button type="button" class="primary" data-clock="timer-toggle">Start</button>
+    <button type="button" data-clock="timer-reset">Reset</button>
+  </div>
+  <p class="note" data-clock="timer-note" aria-live="polite"></p>
+</section>
+
+<style>
+  section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .ring {
+    position: relative;
+    width: min(100%, 300px);
+    margin-bottom: 1.25rem;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .track,
+  .progress {
+    fill: none;
+    stroke-width: 8;
+  }
+  .track {
+    stroke: var(--border);
+  }
+  .progress {
+    stroke: var(--accent);
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.25s linear;
+  }
+  .center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .countdown {
+    margin: 0;
+    font-size: clamp(2.5rem, 10vw, 3.5rem);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .done {
+    margin: 0;
+    color: var(--accent);
+    font-weight: 600;
+    animation: pulse 1s ease-in-out infinite;
+  }
+  .ring[data-done] .countdown {
+    animation: pulse 1s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    50% {
+      opacity: 0.35;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .done,
+    .ring[data-done] .countdown {
+      animation: none;
+    }
+  }
+  .setup {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0 0 1.25rem;
+    padding: 0;
+    border: none;
+  }
+  .setup:disabled {
+    opacity: 0.45;
+  }
+  .inputs {
+    display: flex;
+    gap: 0.75rem;
+  }
+  .inputs label {
+    display: flex;
+    align-items: baseline;
+    gap: 0.3rem;
+    color: var(--muted);
+  }
+  .inputs input {
+    width: 4.2rem;
+    padding: 0.4rem 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--fg);
+    font: inherit;
+    font-size: 1.2rem;
+    text-align: center;
+  }
+  .presets {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem;
+  }
+  .presets button {
+    padding: 0.25rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--card);
+    color: inherit;
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  .presets button:hover:not(:disabled) {
+    background: var(--hover);
+  }
+  .controls {
+    display: flex;
+    gap: 0.75rem;
+  }
+  .controls button {
+    min-width: 6.5rem;
+    padding: 0.6rem 1.2rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .controls button:hover {
+    background: var(--hover);
+  }
+  .controls .primary {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--accent-fg);
+    font-weight: 600;
+  }
+  .controls .primary:hover {
+    background: var(--accent);
+    filter: brightness(1.1);
+  }
+  .note {
+    min-height: 1.5em;
+    margin: 0.75rem 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    text-align: center;
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>

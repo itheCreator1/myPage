@@ -1,0 +1,104 @@
+---
+// Analog face and digital time. The hands are turned by src/scripts/clock/face.ts.
+const ticks = Array.from({ length: 60 }, (_, i) => i);
+const numbers = Array.from({ length: 12 }, (_, i) => {
+  const angle = ((i + 1) * 30 * Math.PI) / 180;
+  return { n: i + 1, x: 100 + 70 * Math.sin(angle), y: 100 - 70 * Math.cos(angle) };
+});
+---
+
+<section role="tabpanel" id="clock-panel-clock" aria-labelledby="clock-tab-clock" data-clock-panel="clock">
+  <svg class="face" viewBox="0 0 200 200" role="img" aria-label="Analog clock">
+    <circle class="dial" cx="100" cy="100" r="96"></circle>
+    {
+      ticks.map((i) => (
+        <line
+          class={i % 5 === 0 ? 'tick hour-tick' : 'tick'}
+          x1="100"
+          y1={i % 5 === 0 ? 10 : 8}
+          x2="100"
+          y2={i % 5 === 0 ? 20 : 13}
+          transform={`rotate(${i * 6} 100 100)`}
+        />
+      ))
+    }
+    {
+      numbers.map(({ n, x, y }) => (
+        <text class="number" x={x.toFixed(2)} y={y.toFixed(2)}>
+          {n}
+        </text>
+      ))
+    }
+    <!-- Hands start at 10:10:30 until the script sets the real time. -->
+    <line class="hand hour" x1="100" y1="112" x2="100" y2="52" transform="rotate(305 100 100)" data-clock="hand-hour"></line>
+    <line class="hand minute" x1="100" y1="114" x2="100" y2="28" transform="rotate(63 100 100)" data-clock="hand-minute"></line>
+    <line class="hand second" x1="100" y1="120" x2="100" y2="20" transform="rotate(180 100 100)" data-clock="hand-second"></line>
+    <circle class="hub" cx="100" cy="100" r="3.5"></circle>
+  </svg>
+  <p class="time" data-clock="face-time" aria-live="off">--:--:--</p>
+  <p class="date" data-clock="face-date"></p>
+  <p class="zone" data-clock="face-zone"></p>
+</section>
+
+<style>
+  section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .face {
+    width: min(100%, 320px);
+    height: auto;
+  }
+  .dial {
+    fill: var(--card);
+    stroke: var(--border);
+    stroke-width: 2;
+  }
+  .tick {
+    stroke: var(--muted);
+    stroke-width: 1;
+  }
+  .hour-tick {
+    stroke: var(--fg);
+    stroke-width: 2.5;
+  }
+  .number {
+    fill: var(--fg);
+    font-size: 13px;
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+  .hand {
+    stroke: var(--fg);
+    stroke-linecap: round;
+  }
+  .hour {
+    stroke-width: 6;
+  }
+  .minute {
+    stroke-width: 4;
+  }
+  .second {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+  }
+  .hub {
+    fill: var(--accent);
+  }
+  .time {
+    margin: 1rem 0 0;
+    font-size: 2.5rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .date {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+  .zone {
+    margin: 0.25rem 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+</style>

@@ -1,0 +1,56 @@
+---
+// Tab bar for the four clock tools. Switching is handled in src/scripts/clock/index.ts.
+const tabs = [
+  { name: 'clock', label: 'Clock' },
+  { name: 'world', label: 'World' },
+  { name: 'stopwatch', label: 'Stopwatch' },
+  { name: 'timer', label: 'Timer' },
+];
+---
+
+<div class="tabs" role="tablist" aria-label="Clock tools" data-clock="tablist">
+  {
+    tabs.map((tab, i) => (
+      <button
+        type="button"
+        role="tab"
+        id={`clock-tab-${tab.name}`}
+        aria-controls={`clock-panel-${tab.name}`}
+        aria-selected={i === 0 ? 'true' : 'false'}
+        tabindex={i === 0 ? 0 : -1}
+        data-clock-tab={tab.name}
+      >
+        {tab.label}
+      </button>
+    ))
+  }
+</div>
+
+<style>
+  .tabs {
+    display: flex;
+    gap: 0.25rem;
+    margin-bottom: 1.5rem;
+    padding: 0.25rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--card);
+  }
+  button {
+    flex: 1;
+    padding: 0.45rem 0.75rem;
+    border: none;
+    border-radius: 999px;
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    cursor: pointer;
+  }
+  button:hover {
+    color: var(--fg);
+  }
+  button[aria-selected='true'] {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+</style>

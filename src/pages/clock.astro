@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ClockTabs from '../components/clock/ClockTabs.astro';
+import ClockFace from '../components/clock/ClockFace.astro';
+import WorldClock from '../components/clock/WorldClock.astro';
+import Stopwatch from '../components/clock/Stopwatch.astro';
+import Timer from '../components/clock/Timer.astro';
+---
+
+<Layout title="Clock">
+  <h2>Clock</h2>
+  <ClockTabs />
+  <ClockFace />
+  <WorldClock />
+  <Stopwatch />
+  <Timer />
+</Layout>
+
+<script>
+  import '../scripts/clock/index.ts';
+</script>
