@@ -17,5 +17,15 @@
       "Astro"
     ],
     "page": "/quotes/"
+  },
+  {
+    "title": "wf",
+    "description": "A terminal UI for saving, organizing and running parameterized shell commands. Workflows are plain YAML files in folders, and every run is logged with its exit code.",
+    "tags": [
+      "Go",
+      "Bubble Tea",
+      "CLI"
+    ],
+    "repo": "https://github.com/itheCreator1/wf"
   }
 ]
