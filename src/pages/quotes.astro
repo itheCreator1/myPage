@@ -1,12 +1,16 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import QuoteGenerator from '../components/QuoteGenerator.astro';
+import QuoteCard from '../components/quotes/QuoteCard.astro';
 ---
 
 <Layout title="Quotes">
-  <QuoteGenerator />
+  <QuoteCard />
   <a href="/" class="back">← Back to home</a>
 </Layout>
+
+<script>
+  import '../scripts/quotes.ts';
+</script>
 
 <style>
   .back {

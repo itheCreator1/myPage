@@ -1,0 +1,63 @@
+---
+// The quote card with New quote and Copy buttons. Behaviour: src/scripts/quotes.ts
+import quotes from '../../data/quotes.json';
+
+// Rendered into the static HTML so the card works without JS.
+const index = Math.floor(Math.random() * quotes.length);
+const initial = quotes[index];
+---
+
+<section>
+  <h2>Quotes</h2>
+  <figure class="card" data-quotes="card" data-index={index}>
+    <blockquote aria-live="polite">
+      <p class="text" data-quotes="text">{initial.text}</p>
+      <cite class="author" data-quotes="author">— {initial.author}</cite>
+    </blockquote>
+    <div class="actions">
+      <button type="button" data-quotes="new">New quote</button>
+      <button type="button" data-quotes="copy">Copy</button>
+    </div>
+  </figure>
+</section>
+
+<style>
+  .card {
+    margin: 0;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card);
+  }
+  blockquote {
+    margin: 0;
+  }
+  .text {
+    margin: 0 0 0.75rem;
+    font-size: 1.25rem;
+    font-style: italic;
+  }
+  .author {
+    display: block;
+    text-align: right;
+    color: var(--muted);
+    font-style: normal;
+  }
+  .actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+  button {
+    font: inherit;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg);
+    color: inherit;
+    cursor: pointer;
+  }
+  button:hover {
+    background: var(--hover);
+  }
+</style>
