@@ -12,7 +12,9 @@ Astro 5, static output, served by nginx in Docker behind a shared Caddy.
   Ask before adding anything else.
 - No automated tests. Check changes by building the site and using the page in a browser.
 - Test only in Docker. Every build, run and check happens in a container
-  (the commands below); never install node/npm on the host or run them there.
+  (the commands below).
+- No npm on the host. `npm`, `npx` and `node` only ever run inside a Docker container;
+  never install them on the host or run them there.
 - Small files that each do one thing. Their names say what they do.
 
 ## Layout
