@@ -1,0 +1,93 @@
+---
+// Current conditions card. Text is filled in by src/scripts/weather.ts.
+---
+
+<section class="card" data-weather="current">
+  <div class="empty" data-weather="empty">
+    <p class="globe" aria-hidden="true">🌍</p>
+    <p>Search for a city or use your location to see the weather.</p>
+  </div>
+
+  <div data-weather="current-body" hidden>
+    <p class="place">
+      <strong data-weather="place"></strong>
+      <span data-weather="place-detail"></span>
+    </p>
+    <p class="time" data-weather="time"></p>
+    <div class="now">
+      <span class="emoji" data-weather="emoji" aria-hidden="true"></span>
+      <span class="temp" data-weather="temp"></span>
+    </div>
+    <p class="condition" data-weather="condition"></p>
+    <dl class="details">
+      <div><dt>Feels like</dt><dd data-weather="feels"></dd></div>
+      <div><dt>Humidity</dt><dd data-weather="humidity"></dd></div>
+      <div><dt>Wind</dt><dd data-weather="wind"></dd></div>
+    </dl>
+  </div>
+</section>
+
+<style>
+  .card {
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card);
+  }
+  .empty {
+    text-align: center;
+    color: var(--muted);
+  }
+  .empty p {
+    margin: 0;
+  }
+  .globe {
+    font-size: 2.5rem;
+  }
+  .place {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+  .place span {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .time {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .now {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0.75rem 0 0.25rem;
+  }
+  .emoji {
+    font-size: 3rem;
+    line-height: 1;
+  }
+  .temp {
+    font-size: 3rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .condition {
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
+  }
+  .details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    margin: 0;
+  }
+  dt {
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  dd {
+    margin: 0;
+    font-weight: 600;
+  }
+</style>

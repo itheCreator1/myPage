@@ -1,0 +1,79 @@
+---
+// Next-24-hours chart. The SVG is drawn by src/lib/weather/chart.ts.
+---
+
+<section data-weather="hourly" hidden>
+  <h2>Next 24 hours</h2>
+  <div class="card">
+    <svg data-weather="chart" role="img" aria-label="Temperature and chance of rain for the next 24 hours"></svg>
+    <p class="legend">
+      <span class="key line-key"></span> Temperature
+      <span class="key rain-key"></span> Chance of rain
+    </p>
+  </div>
+</section>
+
+<style>
+  .card {
+    padding: 1rem 1rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card);
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  svg :global(.line) {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  svg :global(.dot) {
+    fill: var(--accent);
+  }
+  svg :global(.rain) {
+    fill: var(--accent);
+    opacity: 0.25;
+  }
+  svg :global(.baseline) {
+    stroke: var(--border);
+  }
+  svg :global(text) {
+    fill: var(--fg);
+    font-size: 13px;
+    text-anchor: middle;
+  }
+  svg :global(.hour) {
+    fill: var(--muted);
+    font-size: 12px;
+  }
+  .legend {
+    margin: 0.5rem 0 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  .key {
+    display: inline-block;
+    width: 14px;
+    vertical-align: middle;
+    margin-left: 0.75rem;
+  }
+  .key:first-child {
+    margin-left: 0;
+  }
+  .line-key {
+    height: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+  .rain-key {
+    height: 10px;
+    background: var(--accent);
+    opacity: 0.25;
+    border-radius: 2px;
+  }
+</style>

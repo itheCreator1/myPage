@@ -18,6 +18,7 @@ import projects from '../data/projects.json';
         <div class="links">
           {project.repo && <a href={project.repo}>Code</a>}
           {project.demo && <a href={project.demo}>Live demo</a>}
+          {'page' in project && <a href={project.page}>Open →</a>}
         </div>
       </article>
     ))}

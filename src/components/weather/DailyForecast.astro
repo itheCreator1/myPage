@@ -1,0 +1,55 @@
+---
+// 7-day forecast list. Rows are added by src/scripts/weather.ts.
+---
+
+<section data-weather="daily" hidden>
+  <h2>Next 7 days</h2>
+  <ul class="days" data-weather="days"></ul>
+</section>
+
+<style>
+  .days {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card);
+  }
+  .days :global(li) {
+    display: grid;
+    grid-template-columns: 4.5rem 2rem 1fr auto auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 1rem;
+  }
+  .days :global(li + li) {
+    border-top: 1px solid var(--border);
+  }
+  .days :global(.day) {
+    font-weight: 600;
+  }
+  .days :global(.emoji) {
+    font-size: 1.4rem;
+    text-align: center;
+  }
+  .days :global(.rain),
+  .days :global(.min) {
+    color: var(--muted);
+  }
+  .days :global(.rain) {
+    font-size: 0.9rem;
+  }
+  .days :global(.range) {
+    min-width: 5.5rem;
+    text-align: right;
+  }
+  @media (max-width: 480px) {
+    .days :global(li) {
+      grid-template-columns: 3.5rem 2rem 1fr auto;
+    }
+    .days :global(.label) {
+      display: none;
+    }
+  }
+</style>

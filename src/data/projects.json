@@ -1,21 +1,21 @@
 [
   {
-    "title": "Task CLI",
-    "description": "A small command-line to-do manager that keeps tasks in a plain text file, with due dates and tags.",
-    "tags": ["Node.js", "CLI"],
-    "repo": "https://github.com/example/task-cli"
+    "title": "Weather",
+    "description": "Current conditions, a 24-hour chart and a 7-day forecast for any city or your location, using the free Open-Meteo API.",
+    "tags": [
+      "TypeScript",
+      "Open-Meteo",
+      "SVG"
+    ],
+    "page": "/weather/"
   },
   {
-    "title": "Weather Dashboard",
-    "description": "A one-page dashboard showing the forecast for a few saved cities, built on a free weather API.",
-    "tags": ["JavaScript", "API", "Charts"],
-    "repo": "https://github.com/example/weather-dashboard",
-    "demo": "https://example.com/weather"
-  },
-  {
-    "title": "Home Server",
-    "description": "Docker Compose setup for self-hosted services behind a shared reverse proxy with automatic HTTPS.",
-    "tags": ["Docker", "Caddy", "Linux"],
-    "repo": "https://github.com/example/home-server"
+    "title": "Programming Quotes",
+    "description": "A random programming quote with a one-click copy button.",
+    "tags": [
+      "JavaScript",
+      "Astro"
+    ],
+    "page": "/quotes/"
   }
 ]

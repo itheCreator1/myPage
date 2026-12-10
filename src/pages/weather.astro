@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro';
+import WeatherSearch from '../components/weather/WeatherSearch.astro';
+import CurrentWeather from '../components/weather/CurrentWeather.astro';
+import HourlyChart from '../components/weather/HourlyChart.astro';
+import DailyForecast from '../components/weather/DailyForecast.astro';
+---
+
+<Layout title="Weather">
+  <h2>Weather</h2>
+  <WeatherSearch />
+  <CurrentWeather />
+  <HourlyChart />
+  <DailyForecast />
+  <p class="credit">
+    Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a>
+  </p>
+</Layout>
+
+<script>
+  import '../scripts/weather.ts';
+</script>
+
+<style>
+  .credit {
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+</style>

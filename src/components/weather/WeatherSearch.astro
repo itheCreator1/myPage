@@ -1,0 +1,130 @@
+---
+// Search box, "Use my location" and the °C/°F toggle. Behaviour: src/scripts/weather.ts
+---
+
+<section class="search">
+  <div class="controls">
+    <div class="combo">
+      <label for="weather-query" class="visually-hidden">Search for a city</label>
+      <input
+        id="weather-query"
+        type="search"
+        placeholder="Search for a city…"
+        autocomplete="off"
+        data-weather="query"
+      />
+      <ul class="results" data-weather="results" hidden></ul>
+    </div>
+    <button type="button" class="control" data-weather="locate">📍 Use my location</button>
+    <div class="units" role="group" aria-label="Temperature units">
+      <button type="button" class="control" data-units="metric" aria-pressed="true">°C</button>
+      <button type="button" class="control" data-units="imperial" aria-pressed="false">°F</button>
+    </div>
+  </div>
+  <p class="status" data-weather="status" aria-live="polite"></p>
+</section>
+
+<style>
+  .search {
+    margin-bottom: 1rem;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .combo {
+    position: relative;
+    flex: 1 1 220px;
+  }
+  input,
+  .control {
+    font: inherit;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg);
+    color: inherit;
+  }
+  input {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  input:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: -1px;
+  }
+  .control {
+    cursor: pointer;
+  }
+  .control:hover {
+    background: var(--hover);
+  }
+  .units {
+    display: flex;
+  }
+  .units .control:first-child {
+    border-radius: 6px 0 0 6px;
+  }
+  .units .control:last-child {
+    border-radius: 0 6px 6px 0;
+    border-left: none;
+  }
+  .units .control[aria-pressed='true'] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  .results {
+    position: absolute;
+    z-index: 10;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: 0.25rem 0;
+    list-style: none;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg);
+    box-shadow: 0 6px 20px rgb(0 0 0 / 0.15);
+  }
+  .results :global(button) {
+    display: block;
+    width: 100%;
+    padding: 0.45rem 0.9rem;
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .results :global(button:hover),
+  .results :global(button:focus) {
+    background: var(--hover);
+    outline: none;
+  }
+  .results :global(.detail) {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .status {
+    min-height: 1.6em;
+    margin: 0.5rem 0 0;
+    color: var(--muted);
+  }
+  .status[data-error] {
+    color: #d14343;
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>
