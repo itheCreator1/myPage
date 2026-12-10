@@ -1,0 +1,32 @@
+---
+// The plain-English sentence, plus the "either day" note when it applies.
+---
+
+<section class="card" data-cron="summary">
+  <p class="sentence" data-cron="sentence" aria-live="polite">Every 15 minutes.</p>
+  <p class="note" data-cron="note" hidden>
+    Both day fields are set, so cron runs when <strong>either</strong> the day of the month
+    <strong>or</strong> the day of the week matches, not only when both do.
+  </p>
+</section>
+
+<style>
+  .card {
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card);
+  }
+  .sentence {
+    margin: 0;
+    font-size: 1.35rem;
+    line-height: 1.4;
+  }
+  .note {
+    margin: 0.75rem 0 0;
+    padding-left: 0.75rem;
+    border-left: 3px solid var(--accent);
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+</style>

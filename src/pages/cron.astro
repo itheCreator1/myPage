@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CronInput from '../components/cron/CronInput.astro';
+import CronSummary from '../components/cron/CronSummary.astro';
+import CronFields from '../components/cron/CronFields.astro';
+import CronNextRuns from '../components/cron/CronNextRuns.astro';
+---
+
+<Layout title="Cron explainer">
+  <h2>Cron explainer</h2>
+  <p class="intro">Paste a crontab schedule to read it in plain English and see when it runs next.</p>
+  <CronInput />
+  <CronSummary />
+  <CronFields />
+  <CronNextRuns />
+</Layout>
+
+<script>
+  import '../scripts/cron.ts';
+</script>
+
+<style>
+  .intro {
+    margin-top: 0;
+    color: var(--muted);
+  }
+</style>

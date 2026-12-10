@@ -1,0 +1,35 @@
+---
+// Field-by-field breakdown table. Rows are filled in by src/scripts/cron.ts.
+---
+
+<section data-cron="fields-section" hidden>
+  <h2>Fields</h2>
+  <table>
+    <thead>
+      <tr><th scope="col">Field</th><th scope="col">Written</th><th scope="col">Allows</th></tr>
+    </thead>
+    <tbody data-cron="fields"></tbody>
+  </table>
+</section>
+
+<style>
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  th {
+    text-align: left;
+    color: var(--muted);
+    font-weight: normal;
+    font-size: 0.85rem;
+  }
+  th,
+  tbody :global(td) {
+    padding: 0.45rem 0.75rem 0.45rem 0;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tbody :global(code) {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+</style>

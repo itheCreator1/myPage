@@ -1,0 +1,43 @@
+---
+// The next run times, in the visitor's time zone. Filled in by src/scripts/cron.ts.
+---
+
+<section data-cron="runs-section" hidden>
+  <h2>Next runs</h2>
+  <p class="zone">In your time zone, <span data-cron="zone"></span>.</p>
+  <ol class="runs" data-cron="runs"></ol>
+  <p class="never" data-cron="never" hidden>
+    No date matches this schedule in the next 30 years, so it never runs.
+  </p>
+</section>
+
+<style>
+  .zone {
+    margin: -0.25rem 0 0.75rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .runs {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card);
+  }
+  .runs :global(li) {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.55rem 1rem;
+  }
+  .runs :global(li + li) {
+    border-top: 1px solid var(--border);
+  }
+  .runs :global(.relative) {
+    color: var(--muted);
+  }
+  .never {
+    color: var(--muted);
+  }
+</style>

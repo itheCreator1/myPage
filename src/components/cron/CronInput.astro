@@ -1,0 +1,114 @@
+---
+// Expression input, field legend, example chips and the status line. Behaviour: src/scripts/cron.ts
+import { FIELDS } from '../../lib/cron/parse';
+
+const examples = ['*/15 * * * *', '0 9 * * 1-5', '30 2 * * 0', '0 0 1 * *', '0 */6 * * *', '@hourly'];
+const legend: Record<string, string> = {
+  minute: 'minute',
+  hour: 'hour',
+  dayOfMonth: 'day',
+  month: 'month',
+  dayOfWeek: 'weekday',
+};
+---
+
+<section class="input">
+  <label for="cron-expr" class="visually-hidden">Cron expression</label>
+  <input
+    id="cron-expr"
+    type="text"
+    value="*/15 * * * *"
+    spellcheck="false"
+    autocomplete="off"
+    autocapitalize="off"
+    data-cron="expr"
+  />
+  <ol class="legend" aria-hidden="true">
+    {FIELDS.map((f) => <li data-cron-field={f.key}>{legend[f.key]}</li>)}
+  </ol>
+  <p class="status" data-cron="status" aria-live="polite"></p>
+  <div class="examples">
+    <span class="examples-label">Try:</span>
+    {examples.map((e) => <button type="button" data-cron-example={e}>{e}</button>)}
+  </div>
+</section>
+
+<style>
+  .input {
+    margin-bottom: 1.5rem;
+  }
+  input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg);
+    color: inherit;
+    font: 1.4rem/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  input:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: -1px;
+  }
+  input[aria-invalid='true'] {
+    border-color: #d14343;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .legend li {
+    padding: 0.05rem 0.55rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+  .legend li[data-error] {
+    border-color: #d14343;
+    color: #d14343;
+  }
+  .status {
+    min-height: 1.6em;
+    margin: 0.5rem 0;
+    color: var(--muted);
+  }
+  .status[data-error] {
+    color: #d14343;
+  }
+  .examples {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .examples-label {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .examples button {
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--card);
+    color: inherit;
+    font: 0.85rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    cursor: pointer;
+  }
+  .examples button:hover {
+    background: var(--hover);
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>
