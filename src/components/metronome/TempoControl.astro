@@ -1,0 +1,94 @@
+---
+// BPM readout, tempo name, slider, −/+ and Tap. Behaviour: src/scripts/metronome.ts
+import { MAX_BPM, MIN_BPM } from '../../lib/metronome/tempo';
+---
+
+<section class="tempo">
+  <div class="readout">
+    <button type="button" class="step" data-metronome="slower" aria-label="Slower (Shift: −10)">−</button>
+    <div class="number">
+      <output data-metronome="bpm" aria-live="polite">120</output>
+      <span class="unit">BPM</span>
+    </div>
+    <button type="button" class="step" data-metronome="faster" aria-label="Faster (Shift: +10)">+</button>
+  </div>
+  <p class="name" data-metronome="name">Allegro</p>
+  <input
+    type="range"
+    min={MIN_BPM}
+    max={MAX_BPM}
+    value="120"
+    aria-label="Tempo in beats per minute"
+    data-metronome="slider"
+  />
+  <button type="button" class="tap" data-metronome="tap">Tap tempo</button>
+</section>
+
+<style>
+  .tempo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .readout {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .number {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 5ch;
+  }
+  output {
+    font-size: 4rem;
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .unit,
+  .name {
+    color: var(--muted);
+  }
+  .unit {
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+  }
+  .name {
+    margin: 0;
+    font-style: italic;
+  }
+  input {
+    width: min(100%, 420px);
+    accent-color: var(--accent);
+  }
+  button {
+    font: inherit;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: inherit;
+    cursor: pointer;
+  }
+  button:hover {
+    background: var(--hover);
+  }
+  .step {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+  .tap {
+    padding: 0.45rem 1.2rem;
+    border-radius: 6px;
+  }
+  .tap:active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-fg);
+  }
+</style>

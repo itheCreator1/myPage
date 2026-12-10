@@ -1,0 +1,89 @@
+---
+// Beat dots (drawn by src/scripts/metronome.ts), the Start/Stop button and the shortcut hint.
+---
+
+<section class="beats">
+  <div
+    class="dots"
+    role="group"
+    aria-label="Beats in the bar. Click a beat to switch it between accent, normal and mute."
+    data-metronome="dots"
+  >
+  </div>
+  <button type="button" class="play" aria-pressed="false" data-metronome="toggle">Start</button>
+  <p class="hint">Space start/stop · ← → tempo (Shift ×10) · T tap</p>
+</section>
+
+<style>
+  .beats {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .dots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 2.5rem;
+  }
+  .dots :global(button) {
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    background: var(--card);
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: transform 80ms ease-out, background 80ms ease-out;
+  }
+  .dots :global(button[data-accent='accent']) {
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .dots :global(button[data-accent='mute']) {
+    border-style: dashed;
+    opacity: 0.45;
+  }
+  .dots :global(button[data-active]) {
+    transform: scale(1.18);
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-fg);
+  }
+  .dots :global(button[data-accent='mute'][data-active]) {
+    background: var(--hover);
+    border-color: var(--border);
+    color: var(--muted);
+  }
+  .play {
+    min-width: 9rem;
+    padding: 0.7rem 1.5rem;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-fg);
+    font: inherit;
+    font-size: 1.15rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .play:hover {
+    filter: brightness(1.1);
+  }
+  .play[aria-pressed='true'] {
+    background: var(--bg);
+    color: var(--accent);
+  }
+  .hint {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+</style>

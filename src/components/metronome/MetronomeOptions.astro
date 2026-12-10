@@ -1,0 +1,64 @@
+---
+// Beats per bar, subdivision and volume. Behaviour: src/scripts/metronome.ts
+import { MAX_BEATS } from '../../lib/metronome/settings';
+
+const beatOptions = Array.from({ length: MAX_BEATS }, (_, i) => i + 1);
+const subdivisions = [
+  { value: 1, label: 'None' },
+  { value: 2, label: 'Eighths' },
+  { value: 3, label: 'Triplets' },
+  { value: 4, label: 'Sixteenths' },
+];
+---
+
+<section class="options card">
+  <label>
+    <span>Beats per bar</span>
+    <select data-metronome="beats">
+      {beatOptions.map((n) => <option value={n} selected={n === 4}>{n}</option>)}
+    </select>
+  </label>
+  <label>
+    <span>Subdivision</span>
+    <select data-metronome="subdivision">
+      {subdivisions.map((s) => <option value={s.value}>{s.label}</option>)}
+    </select>
+  </label>
+  <label class="volume">
+    <span>Volume</span>
+    <input type="range" min="0" max="100" value="80" data-metronome="volume" />
+  </label>
+</section>
+
+<style>
+  .card {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card);
+  }
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    flex: 1 1 140px;
+  }
+  label span {
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  select {
+    font: inherit;
+    padding: 0.4rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg);
+    color: inherit;
+  }
+  input {
+    accent-color: var(--accent);
+  }
+</style>

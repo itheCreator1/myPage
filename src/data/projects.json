@@ -1,5 +1,14 @@
 [
   {
+    "title": "Metronome",
+    "description": "A steady click for practice: 20–300 BPM, accents, subdivisions and tap tempo, timed on the Web Audio clock so it never drifts.",
+    "tags": [
+      "TypeScript",
+      "Web Audio"
+    ],
+    "page": "/metronome/"
+  },
+  {
     "title": "Cron explainer",
     "description": "Paste a cron expression to read it in plain English, see what each field allows, and get the next run times in your own time zone.",
     "tags": [

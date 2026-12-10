@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TempoControl from '../components/metronome/TempoControl.astro';
+import BeatDisplay from '../components/metronome/BeatDisplay.astro';
+import MetronomeOptions from '../components/metronome/MetronomeOptions.astro';
+---
+
+<Layout title="Metronome">
+  <h2>Metronome</h2>
+  <p class="intro">A steady click for practice, with accents, subdivisions and tap tempo.</p>
+  <TempoControl />
+  <BeatDisplay />
+  <MetronomeOptions />
+</Layout>
+
+<script>
+  import '../scripts/metronome.ts';
+</script>
+
+<style>
+  .intro {
+    margin-top: 0;
+    color: var(--muted);
+  }
+</style>
