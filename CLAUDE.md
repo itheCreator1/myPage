@@ -11,6 +11,8 @@ Astro 5, static output, served by nginx in Docker behind a shared Caddy.
 - No dependencies besides Astro. Plain TypeScript, Astro components and CSS.
   Ask before adding anything else.
 - No automated tests. Check changes by building the site and using the page in a browser.
+- Test only in Docker. Every build, run and check happens in a container
+  (the commands below); never install node/npm on the host or run them there.
 - Small files that each do one thing. Their names say what they do.
 
 ## Layout
@@ -46,8 +48,11 @@ Weather and Quotes are the reference; copy their shape.
 4. Commit as one change: "Add <app> page".
 
 ## Build and run
-node/npm are not installed on the host. Everything runs in Docker:
+node/npm are not installed on the host, on purpose. Everything runs in Docker:
 - Build check: `docker build -t mypage .` (runs `astro build`)
+- Try the built site: `docker run --rm -p 8080:80 mypage`, then open http://localhost:8080
+- Quick logic checks: run a throwaway script in `node:22-alpine` (Node 22 runs .ts files
+  with `--experimental-strip-types`); don't commit it.
 - Dev server: `docker run --rm -it -v "$PWD":/app -w /app -p 4321:4321 node:22-alpine sh -c "npm install && npx astro dev --host"`
 - Deploy: `docker compose up -d --build` (needs the external `proxy` network)
 
