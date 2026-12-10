@@ -30,6 +30,10 @@ src/
 ```
 
 Every app uses all four places, even when a folder holds a single file.
+
+A big app with several tools may use `scripts/<app>/` instead of `scripts/<app>.ts`:
+`index.ts` (shared wiring, imported by the page) plus one file per tool.
+components/ and lib/ stay one file per tool. Clock is the example.
 Weather and Quotes are the reference; copy their shape.
 
 ## Conventions
